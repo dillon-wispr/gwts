@@ -28,5 +28,3 @@ cd ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/gwts && git pull
 ```bash
 gwts
 ```
-
-![gwts in action](screenshot.png)
