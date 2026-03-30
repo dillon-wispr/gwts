@@ -22,6 +22,8 @@ Restart your shell or `source ~/.zshrc`.
 gwts
 ```
 
+![gwts in action](screenshot.png)
+
 ## Requirements
 
 ```bash
