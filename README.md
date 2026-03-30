@@ -5,6 +5,7 @@ Fuzzy git worktree switcher. Lists your worktrees with color-coded categories an
 ## Install (Oh My Zsh)
 
 ```bash
+brew install fzf
 git clone https://github.com/dillon-wispr/gwts ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/gwts
 ```
 
@@ -23,9 +24,3 @@ gwts
 ```
 
 ![gwts in action](screenshot.png)
-
-## Requirements
-
-```bash
-brew install fzf
-```
