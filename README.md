@@ -24,4 +24,6 @@ gwts
 
 ## Requirements
 
-- [fzf](https://github.com/junegunn/fzf)
+```bash
+brew install fzf
+```
