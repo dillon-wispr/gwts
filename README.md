@@ -17,6 +17,12 @@ plugins=(... gwts)
 
 Restart your shell or `source ~/.zshrc`.
 
+## Update
+
+```bash
+cd ${ZSH_CUSTOM:-~/.oh-my-zsh/custom}/plugins/gwts && git pull
+```
+
 ## Usage
 
 ```bash
