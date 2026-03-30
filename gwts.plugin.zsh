@@ -1,0 +1,17 @@
+# gwts - fuzzy git worktree switcher
+# Requires: fzf
+
+gwts() {
+  local selected
+  selected="$(git worktree list | column -t | while IFS= read -r line; do
+    if [[ "$line" == *"/conductor/"* ]]; then
+      printf '\033[35m%s\033[0m\n' "$line"  # magenta = conductor
+    elif [[ "$line" == *"/.claude/worktrees/"* ]]; then
+      printf '\033[36m%s\033[0m\n' "$line"  # cyan = claude
+    else
+      printf '\033[33m%s\033[0m\n' "$line"  # yellow = default
+    fi
+  done | fzf --ansi | awk '{print $1}')"
+
+  [[ -n "$selected" ]] && cd "$selected"
+}
