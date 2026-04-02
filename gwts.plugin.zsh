@@ -3,7 +3,7 @@
 
 gwts() {
   local selected
-  selected="$({ echo "PATH COMMIT BRANCH"; git worktree list; } | column -t | while IFS= read -r line; do
+  selected="$({ echo "PATH COMMIT BRANCH"; git worktree list | sed "s|$HOME|~|"; } | column -t | while IFS= read -r line; do
     if [[ "$line" == "PATH "* ]]; then
       printf '\033[1;37m%s\033[0m\n' "$line"  # bold white = header
     elif [[ "$line" == *"/conductor/"* ]]; then
@@ -15,5 +15,6 @@ gwts() {
     fi
   done | fzf --ansi --header-lines=1 | awk '{print $1}')"
 
+  selected="${selected/#\~/$HOME}"
   [[ -n "$selected" ]] && cd "$selected"
 }
